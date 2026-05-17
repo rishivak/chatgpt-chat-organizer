@@ -1,33 +1,81 @@
-This is a [Plasmo extension](https://docs.plasmo.com/) project bootstrapped with [`plasmo init`](https://www.npmjs.com/package/plasmo).
+# ChatGPT Chat Organizer
 
-## Getting Started
+A browser extension that organizes ChatGPT conversations into folder structures by topic, project, and custom tags, with LLM-based auto-categorization using GPT-3.5-turbo.
 
-First, run the development server:
+## Features
+
+- **Auto-categorization**: Uses GPT-3.5-turbo to automatically categorize conversations by topic, project, and tags
+- **Folder structure**: Organizes conversations in a hierarchical folder view
+- **Full-text search**: Search across conversation titles and tags
+- **Manual categorization**: Override auto-categorization with manual category/tag assignment
+- **Resume conversations**: Click to open and resume any conversation directly
+- **Backup & restore**: Export/import all data for backup
+- **Cross-browser**: Supports Chrome, Firefox, and Edge
+
+## Installation
+
+### Development Build
 
 ```bash
-pnpm dev
-# or
 npm run dev
 ```
 
-Open your browser and load the appropriate development build. For example, if you are developing for the chrome browser, using manifest v3, use: `build/chrome-mv3-dev`.
+Load the unpacked extension from `build/chrome-mv3-dev` in your browser's extension settings.
 
-You can start editing the popup by modifying `popup.tsx`. It should auto-update as you make changes. To add an options page, simply add a `options.tsx` file to the root of the project, with a react component default exported. Likewise to add a content page, add a `content.ts` file to the root of the project, importing some module and do some logic, then reload the extension on your browser.
-
-For further guidance, [visit our Documentation](https://docs.plasmo.com/)
-
-## Making production build
-
-Run the following:
+### Production Build
 
 ```bash
-pnpm build
-# or
 npm run build
 ```
 
-This should create a production bundle for your extension, ready to be zipped and published to the stores.
+The production build will be in `build/chrome-mv3-prod`.
 
-## Submit to the webstores
+## Usage
 
-The easiest way to deploy your Plasmo extension is to use the built-in [bpp](https://bpp.browser.market) GitHub action. Prior to using this action however, make sure to build your extension and upload the first version to the store to establish the basic credentials. Then, simply follow [this setup instruction](https://docs.plasmo.com/framework/workflows/submit) and you should be on your way for automated submission!
+1. **Set up API Key**: Open the extension settings and enter your OpenAI API key
+2. **Sync Conversations**: Click "Sync Conversations" to fetch your ChatGPT conversation history
+3. **Auto-categorize**: Conversations are automatically categorized using GPT-3.5-turbo
+4. **Navigate**: Browse conversations by category in the sidebar
+5. **Search**: Use the search bar to find conversations by title or tags
+6. **Manual Categorize**: Click the 🏷️ icon on any conversation to manually edit its category, project, and tags
+7. **Resume**: Click any conversation to open and resume it in ChatGPT
+8. **Backup**: Use Export/Import in settings to backup and restore your data
+
+## Project Structure
+
+```
+src/
+├── background.ts          # Service worker for API calls
+├── contents/
+│   └── chatgpt-sidebar.tsx  # Content script for sidebar injection
+├── options/
+│   └── index.tsx          # Options page for configuration
+├── storage/
+│   ├── db.ts              # IndexedDB setup with Dexie
+│   └── categories.ts      # Category/tag management
+├── api/
+│   └── openai.ts          # OpenAI API client
+├── categorization/
+│   └── auto-categorize.ts # LLM-based categorization
+└── components/
+    └── CategorizeModal.tsx # Manual categorization modal
+```
+
+## Tech Stack
+
+- **Framework**: Plasmo (React-based extension framework)
+- **UI**: React with TailwindCSS
+- **Storage**: IndexedDB via Dexie.js
+- **API**: OpenAI API (GPT-3.5-turbo)
+- **Browsers**: Chrome, Firefox, Edge (manifest v3)
+
+## Privacy
+
+- All data stored locally in your browser (IndexedDB)
+- API key never sent to external servers except OpenAI
+- Clear option to delete all data in settings
+- Export feature for data portability
+
+## Cost Considerations
+
+Auto-categorization uses GPT-3.5-turbo (~$0.002/1K tokens). Categorization results are cached to minimize API calls and costs.
